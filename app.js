@@ -108,7 +108,11 @@
       currentVoiceAudio = audio;
       const p = audio.play();
       if (p && typeof p.catch === "function") {
-        p.catch(() => speakFeedback(fallbackText));
+        p.catch(() => {
+          const alt = new Audio(key + ".mp3");
+          currentVoiceAudio = alt;
+          alt.play().catch(() => speakFeedback(fallbackText));
+        });
       }
     } catch (_) {
       speakFeedback(fallbackText);
